@@ -8,7 +8,7 @@ pixel_size = 30
 pygame.init()
 win = pygame.display.set_mode((width, height))
 clock = pygame.time.Clock()
-
+teleport_walls = True
 snake_pos = ((width//2. height//2))
 snake_speed = (0, pixel_size)
 
@@ -29,3 +29,17 @@ def draw_objects():
     win.fill((0, 0, 0))
     for pos in snake_pos:
         pygame.draw.rect(win, white, pygame.Rect(pos[0], pos[1], pixel_size, pixel_size))
+    pygame.draw.rect(win, green, pygame.Rect(item_pos[0], item_pos[1], pixel_size,))
+
+def update_snake():
+    global item_pos, score
+    new_part = (snake_pos[0][0] + snake_speed[0], snake_pos[0][1] + snake_speed[1])
+    if teleport_walls:
+        if new_part[0] >= width:
+            new_part[0] = 0
+        elif new_part[0] < 0:
+            new_part[0] = width - pixel_size
+        if new_part[1] >= height:
+            new_part[1] = 0
+        elif new_part[1] < 0:
+            new_part[1] = height - pixel_size
