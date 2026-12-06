@@ -4,10 +4,22 @@ import random
 width, height = 800, 600
 pixel_size = 30
 
+#Initialization
 pygame.init()
 win = pygame.display.set_mode((width, height))
 clock = pygame.time.Clock()
 
+snake_pos = ((width//2. height//2))
+snake_speed = (0, pixel_size)
+
 #placeholder graphics
 white = (255, 255, 255)
 green = (0, 255, 0)
+
+def generate_item():
+    while True:
+        x = random.randint(0, (width - pixel_size) // pixel_size) * pixel_size
+        y = random.randint(0, (height - pixel_size) // pixel_size) * pixel_size
+        item_pos = (x, y)
+        if item_pos not in snake_pos:
+            return item_pos
