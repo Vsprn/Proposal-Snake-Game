@@ -48,4 +48,15 @@ def update_snake():
     else:
         snake_pos.pop()
     snake_pos.insert(0, new_part)
-    
+
+def run():
+    global snake_speed, snake_pos, item_pos
+    snake_pos = ((width//2, height//2))
+    snake_speed = (0, pixel_size)
+    item_pos = generate_item()
+    running = True
+    while running:
+        for event in pygame.event.get():
+            if event.type == pygame.QUIT:
+                running = False
+                keys = pygame.key.get_pressed()
