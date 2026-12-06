@@ -60,3 +60,21 @@ def run():
             if event.type == pygame.QUIT:
                 running = False
                 keys = pygame.key.get_pressed()
+                for key in keys:
+                    if keys(pygame.K_UP):
+                        if snake_speed[1] == pixel_size:
+                            continue
+                        snake_speed = [0, -pixel_size]
+                    if keys(pygame.K_DOWN):
+                        if snake_speed[1] == -pixel_size:
+                            continue
+                        snake_speed = [0,pixel_size]
+                    if keys (pygame.K_LEFT):
+                        if snake_speed[0] == pixel_size:
+                            continue
+                        snake_speed = (-pixel_size, 0)
+                    if keys(pygame.K_RIGHT):
+                        if snake_speed[0] == -pixel_size:
+                            continue
+                        snake_speed = (pixel_size, 0)
+            
