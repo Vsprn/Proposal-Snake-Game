@@ -43,3 +43,9 @@ def update_snake():
             new_part[1] = 0
         elif new_part[1] < 0:
             new_part[1] = height - pixel_size
+    if new_part == item_pos:
+        item_pos = generate_item()
+    else:
+        snake_pos.pop()
+    snake_pos.insert(0, new_part)
+    
