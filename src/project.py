@@ -23,3 +23,9 @@ def generate_item():
         item_pos = (x, y)
         if item_pos not in snake_pos:
             return item_pos
+        item_pos = generate_item
+
+def draw_objects():
+    win.fill((0, 0, 0))
+    for pos in snake_pos:
+        pygame.draw.rect(win, white, pygame.Rect(pos[0], pos[1], pixel_size, pixel_size))
