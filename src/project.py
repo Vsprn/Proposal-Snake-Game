@@ -1,14 +1,14 @@
 import pygame
 import random
 
-width, height = 600, 600
+width, height = 640, 480
 pixel_size = 20
 
 #Initialization
 pygame.init()
 win = pygame.display.set_mode((width, height))
 clock = pygame.time.Clock()
-teleport_walls = True
+teleport_walls = False
 snake_pos = [[width // 2, height // 2]]
 snake_speed = [0, pixel_size]
 
@@ -83,15 +83,32 @@ def game_over():
 
 def game_over_screen():
     global score
-    game_over_font = pygame.font.SysFont("consolas", 50)
-    game_over_text = game_over_font.render(f"GAME OVER Score: {score}", True, white)
+    game_over_font = pygame.font.SysFont("Heavitas", 40)
+    info_font = pygame.font.SysFont("Heavitas", 20)
+    game_over_text = game_over_font.render(f"GAME OVER - Score: {score}", True, white)
+    restart_text = info_font.render("Press R to Restart", True, white)
+    quit_text = info_font.render("Press Q to Quit", True, white)
     win.fill((0, 0, 0))
     win.blit(
         game_over_text,
         (
             width // 2 - game_over_text.get_width() // 2,
-            height // 2 - game_over_text.get_height() // 2 - 20,
+            height // 2 - game_over_text.get_height() // 2 - 40,
             ),
+    )
+    win.blit(
+        restart_text,
+        (
+            width // 2 - restart_text.get_width() // 2,
+            height // 2 + 20
+        )
+    )
+    win.blit(
+        quit_text,
+        (
+            width // 2 - quit_text.get_width() // 2,
+            height // 2 + 60
+        )
     )
     pygame.display.update()
 
