@@ -84,6 +84,13 @@ def run():
                         if snake_speed[0] == -pixel_size:
                             continue
                         snake_speed = (pixel_size, 0)
+                    if game_over():
+                        game_over_screen
+                        return
+                    update_snake()
+                    draw_objects()
+                    pygame.display.update()
+                    clock.tick(15)
 
 def game_over(): 
     if teleport_walls:
@@ -100,4 +107,19 @@ def game_over_screen():
     game_over_font = pygame.font.Sysfont("consolas", 50)
     game_over_text = game_over_font.render(f"GAME OVER Score: {score}", True, white)
     win.blit(game_over_text, (width // 2 - game_over_text.get_width() // 2, height // 2 - game_over_text.get_height() // 2))
-            
+    while True:
+        for event in pygame.event.get():
+            if event.type == pygame.QUIT:
+                pygame.quit()
+                return
+            if event.type == pygame.KEYDOWN:
+                if event.key == pygame.K_r:
+                    run()
+                    return
+                elif event.key == pygame.K_q:
+                    pygame.quit()
+                    return
+
+
+if __name__ == '__main__':
+    run()
