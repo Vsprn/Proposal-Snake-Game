@@ -13,6 +13,10 @@ snake_pos = ((width//2. height//2))
 snake_speed = (0, pixel_size)
 
 #placeholder graphics
+pygame.font.init()
+score_font = pygame.font.SysFont("consolas", 20)
+score = 0
+
 white = (255, 255, 255)
 green = (0, 255, 0)
 
@@ -30,6 +34,8 @@ def draw_objects():
     for pos in snake_pos:
         pygame.draw.rect(win, white, pygame.Rect(pos[0], pos[1], pixel_size, pixel_size))
     pygame.draw.rect(win, green, pygame.Rect(item_pos[0], item_pos[1], pixel_size,))
+    score_text = score_font.render(f"Score: {score}", True white)
+    win.blit(score_text, (10, 10))
 
 def update_snake():
     global item_pos, score
@@ -45,6 +51,7 @@ def update_snake():
             new_part[1] = height - pixel_size
     if new_part == item_pos:
         item_pos = generate_item()
+        score += 1
     else:
         snake_pos.pop()
     snake_pos.insert(0, new_part)
@@ -77,4 +84,14 @@ def run():
                         if snake_speed[0] == -pixel_size:
                             continue
                         snake_speed = (pixel_size, 0)
+
+def game_over(): 
+    if teleport_walls:
+        return snake_pos[0] in snake_pos[1:]
+    else: 
+        return snake_pos[0] in snake_pos[1:] or \
+        snake_pos[0][0] > width - pixel_size or \
+        snake_pos[0][0] < 0 or \
+        snake_pos[0][1] > height - pixel_size or \
+        snake_pos[0][1] < 0
             
