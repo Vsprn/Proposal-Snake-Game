@@ -1,7 +1,7 @@
 import pygame
 import random
 
-width, height = 800, 600
+width, height = 600, 600
 pixel_size = 20
 
 #Initialization
@@ -83,14 +83,15 @@ def game_over():
 
 def game_over_screen():
     global score
-    win.fill((0, 0, 0))
     game_over_font = pygame.font.SysFont("consolas", 50)
     game_over_text = game_over_font.render(f"GAME OVER Score: {score}", True, white)
-
+    win.fill((0, 0, 0))
     win.blit(
         game_over_text,
-        (width // 2 - game_over_text.get_width() // 2,
-         height // 2 - game_over_text.get_height() // 2)
+        (
+            width // 2 - game_over_text.get_width() // 2,
+            height // 2 - game_over_text.get_height() // 2 - 20,
+            ),
     )
     pygame.display.update()
 
@@ -109,7 +110,8 @@ def game_over_screen():
 
 def run():
     global snake_speed, snake_pos, item_pos, score
-    snake_pos = [[width//2, height//2]]
+
+    snake_pos = [[width // 2, height // 2]]
     snake_speed = [0, pixel_size]
     item_pos = generate_item()
     score = 0
@@ -121,25 +123,25 @@ def run():
                 running = False
 
         keys = pygame.key.get_pressed()
-            
+
+        # Movement controls (correct indentation + logic)
         if keys[pygame.K_UP] and snake_speed[1] != pixel_size:
             snake_speed = [0, -pixel_size]
-
-        if keys[pygame.K_DOWN] and snake_speed[1] != -pixel_size:
+        elif keys[pygame.K_DOWN] and snake_speed[1] != -pixel_size:
             snake_speed = [0, pixel_size]
+        elif keys[pygame.K_LEFT] and snake_speed[0] != pixel_size:
+            snake_speed = [-pixel_size, 0]
+        elif keys[pygame.K_RIGHT] and snake_speed[0] != -pixel_size:
+            snake_speed = [pixel_size, 0]
 
-            if keys [pygame.K_LEFT] and snake_speed[0] != pixel_size:
-                snake_speed = [-pixel_size, 0]
+        # Game updates
+        draw_objects()
+        update_snake()
 
-            if keys[pygame.K_RIGHT] and snake_speed[0] = -pixel_size:
-                snake_speed = [pixel_size, 0]
+        if game_over():
+            game_over_screen()
+            break
 
-            draw_objects()
-            update_snake()
-
-            if game_over():
-                game_over_screen()
-                break
         pygame.display.update()
         clock.tick(15)
 
