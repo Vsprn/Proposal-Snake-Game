@@ -94,4 +94,10 @@ def game_over():
         snake_pos[0][0] < 0 or \
         snake_pos[0][1] > height - pixel_size or \
         snake_pos[0][1] < 0
+def game_over_screen():
+    global score
+    win.fill((0, 0, 0))
+    game_over_font = pygame.font.Sysfont("consolas", 50)
+    game_over_text = game_over_font.render(f"GAME OVER Score: {score}", True, white)
+    win.blit(game_over_text, (width // 2 - game_over_text.get_width() // 2, height // 2 - game_over_text.get_height() // 2))
             
