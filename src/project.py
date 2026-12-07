@@ -9,7 +9,7 @@ pygame.init()
 win = pygame.display.set_mode((width, height))
 clock = pygame.time.Clock()
 teleport_walls = True
-snake_pos = ((width//2. height//2))
+snake_pos = ((width//2, height//2))
 snake_speed = (0, pixel_size)
 
 #placeholder graphics
