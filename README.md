@@ -4,6 +4,9 @@ Snake game final
 
 # Snake Game
 
+## Video Link
+https://youtu.be/phupP87gBhM
+
 ## Repository
 https://github.com/Vsprn/Proposal-Snake-Game.git
 
@@ -45,3 +48,9 @@ Minimal Viable Outcome:
 - Week N (Final)
   1. Death upon collision 
   2. Update graphics
+
+## Image File
+the image file in the src folder is pixel art I made and imported into pygame so the snake has a head
+
+## Future Improvements
+In the future, it'd be nice to be able to go more in depth with the art
