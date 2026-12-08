@@ -11,6 +11,7 @@ clock = pygame.time.Clock()
 teleport_walls = False
 snake_pos = [[width // 2, height // 2]]
 snake_speed = [0, pixel_size]
+head_angle = 270
 snake_head_img = pygame.image.load("snake_head.png").convert_alpha()
 snake_head_img = pygame.transform.scale(snake_head_img, (pixel_size, pixel_size))
 
@@ -37,7 +38,9 @@ def draw_objects():
     win.fill((40, 58, 99))
 
     head_x, head_y = snake_pos[0]
-    win.blit(snake_head_img, (head_x, head_y))
+
+    rotated_head = pygame.transform.rotate(snake_head_img, head_angle)
+    win.blit(rotated_head, (head_x, head_y))
 
     for pos in snake_pos[1:]:
         pygame.draw.rect(
@@ -146,16 +149,21 @@ def run():
                 running = False
 
         keys = pygame.key.get_pressed()
+        global head_angle
 
-        # Movement controls (correct indentation + logic)
+        # Movement controls 
         if keys[pygame.K_UP] and snake_speed[1] != pixel_size:
             snake_speed = [0, -pixel_size]
+            head_angle = 0
         elif keys[pygame.K_DOWN] and snake_speed[1] != -pixel_size:
             snake_speed = [0, pixel_size]
+            head_angle = 180
         elif keys[pygame.K_LEFT] and snake_speed[0] != pixel_size:
             snake_speed = [-pixel_size, 0]
+            head_angle = 90
         elif keys[pygame.K_RIGHT] and snake_speed[0] != -pixel_size:
             snake_speed = [pixel_size, 0]
+            head_angle = 270
 
         # Game updates
         draw_objects()
