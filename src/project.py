@@ -11,14 +11,17 @@ clock = pygame.time.Clock()
 teleport_walls = False
 snake_pos = [[width // 2, height // 2]]
 snake_speed = [0, pixel_size]
+snake_head_img = pygame.image.load("snake_head.png").convert_alpha()
+snake_head_img = pygame.transform.scale(snake_head_img, (pixel_size, pixel_size))
 
 #placeholder graphics
 pygame.font.init()
-score_font = pygame.font.SysFont("consolas", 20)
+score_font = pygame.font.SysFont("Heavitas", 20)
 score = 0
 
-white = (255, 255, 255)
-green = (0, 255, 0)
+white = (107, 154, 91)
+green = (170, 192, 93)
+
 
 def generate_item():
     while True:
@@ -31,9 +34,12 @@ def generate_item():
 item_pos = generate_item()
 
 def draw_objects():
-    win.fill((0, 0, 0))
+    win.fill((40, 58, 99))
 
-    for pos in snake_pos:
+    head_x, head_y = snake_pos[0]
+    win.blit(snake_head_img, (head_x, head_y))
+
+    for pos in snake_pos[1:]:
         pygame.draw.rect(
             win, white, pygame.Rect(pos[0], pos[1], pixel_size, pixel_size)
         )
@@ -88,7 +94,7 @@ def game_over_screen():
     game_over_text = game_over_font.render(f"GAME OVER - Score: {score}", True, white)
     restart_text = info_font.render("Press R to Restart", True, white)
     quit_text = info_font.render("Press Q to Quit", True, white)
-    win.fill((0, 0, 0))
+    win.fill((40, 58, 99))
     win.blit(
         game_over_text,
         (
